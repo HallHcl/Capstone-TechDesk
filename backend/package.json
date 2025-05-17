@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@google-cloud/translate": "^8.5.1",
+    "axios": "^1.8.1",
+    "backend": "file:",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "json2csv": "^6.0.0-alpha.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.13.0",
+    "mongoose": "^8.14.0",
+    "multer": "^1.4.5-lts.1"
+  },
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test tests/api.test.js",
+    "seed": "node seed.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
