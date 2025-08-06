@@ -1,0 +1,63 @@
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../components/layout/Layout.jsx";
+@source "../components/layout/NavbarAdmin.jsx";
+@source "../components/common/Preloader.jsx";
+@source "../components/common/StatusBadge.jsx";
+@source "../components/common/TicketAttachment.jsx";
+@source "../components/common/TicketReplies.jsx";
+@source "../components/common/ManualFlipbookReader.jsx";
+@source "../components/common/Pagination.jsx";
+@source "../pages/auth/LoginPage.jsx";
+@source "../pages/public/Home.jsx";
+@source "../pages/public/EbooksPage.jsx";
+@source "../pages/public/EbookReaderPage.jsx";
+@source "../pages/public/News.jsx";
+@source "../pages/user/UserDashboard.jsx";
+@source "../pages/user/StaffDirectory.jsx";
+@source "../pages/admin/AdminDashboard.jsx";
+@source "../pages/admin/AdminTicketDetail.jsx";
+@source "../pages/admin/AdminReports.jsx";
+@source "../pages/admin/AdminEbooks.jsx";
+@source "../pages/admin/AdminUsers.jsx";
+@source "../pages/admin/AdminAnnouncements.jsx";
+@source "../pages/admin/AdminStaff.jsx";
+
+@theme {
+  --font-sans: "Noto Sans Thai", "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-canvas: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-line: #e2e5ee;
+  --color-brand: #d8006c;
+  --color-brand-hover: #b5005b;
+  --color-brand-soft: #fdf2f8;
+  --color-navy: #2d266b;
+  --color-navy-hover: #211c52;
+  --color-navy-soft: #eef0fa;
+  --color-ink: #181826;
+  --color-ink-muted: #5c6073;
+  --animate-login-fade-in: login-fade-in 0.35s ease-out;
+  --animate-turbo-marquee: turbo-marquee 34s linear infinite;
+
+  @keyframes login-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes turbo-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

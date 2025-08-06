@@ -1,0 +1,61 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-canvas, #f5f6fa);
+  color: var(--color-ink, #181826);
+  font-family: "Noto Sans Thai", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global custom scrollbar matching TechDesk Tailwind tokens */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 var(--color-canvas, #f5f6fa);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-canvas, #f5f6fa);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid var(--color-canvas, #f5f6fa);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-brand, #d8006c);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-brand-hover, #b5005b);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
