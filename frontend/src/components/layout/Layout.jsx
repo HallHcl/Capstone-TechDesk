@@ -2,14 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { fetchPublicEbooks } from '../../services/ebookApi';
-import { API_BASE } from '../../services/api';
-
-const DEFAULT_TICKER_ITEMS = [
-  { label: 'เปิดอ่านคลังคู่มือ E-book ทั้งหมด', to: '/ebooks' },
-  { label: 'แจ้งปัญหา IT ออนไลน์ผ่านระบบ Ticket', to: '/user-dashboard' },
-  { label: 'ติดตามสถานะงานซ่อมแบบเรียลไทม์', to: '/user-dashboard' },
-  { label: 'ทีม IT Support พร้อมดูแลทุกสาขาทั่วไทย', to: '/' },
-];
+import { API_BASE, DEFAULT_SITE_CONTENT, fetchSiteContent } from '../../services/api';
 
 const LayoutComponent = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,6 +12,7 @@ const LayoutComponent = ({ children }) => {
   const [userRole, setUserRole] = useState(null);
   const [navEbooks, setNavEbooks] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
+  const [defaultTickerItems, setDefaultTickerItems] = useState(DEFAULT_SITE_CONTENT.tickerItems);
   const navigate = useNavigate();
 
   const decodeJWT = (token) => {
@@ -82,13 +76,19 @@ const LayoutComponent = ({ children }) => {
       })
       .catch(() => {});
 
+    fetchSiteContent().then((content) => {
+      if (active && Array.isArray(content?.tickerItems) && content.tickerItems.length > 0) {
+        setDefaultTickerItems(content.tickerItems);
+      }
+    });
+
     return () => {
       active = false;
     };
   }, []);
 
   const announcementTickerItems = announcements.map((a) => ({
-    label: a.level === 'urgent' ? `[ด่วน] ${a.message}` : a.message,
+    label: a.level === 'urgent' ? `[Urgent] ${a.message}` : a.message,
     to: a.link || '/',
     external: /^https?:\/\//i.test(a.link || ''),
   }));
@@ -100,9 +100,9 @@ const LayoutComponent = ({ children }) => {
             label: book.title,
             to: `/ebooks/${book._id}`,
           })),
-          ...DEFAULT_TICKER_ITEMS,
+          ...defaultTickerItems,
         ]
-      : DEFAULT_TICKER_ITEMS;
+      : defaultTickerItems;
 
   const tickerItems = [...announcementTickerItems, ...baseTickerItems];
 
@@ -137,14 +137,14 @@ const LayoutComponent = ({ children }) => {
             className="mr-auto inline-flex items-center gap-1.5 font-semibold text-[#fa4786] transition-opacity hover:opacity-80"
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[9999px] bg-[#fa4786]" />
-            แจ้งปัญหา IT Helpdesk
+            Report IT Issue
           </Link>
           <span className="inline-flex items-center gap-1.5 text-[#4d6d98]">
             <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 text-[#fa4786]" fill="none" aria-hidden="true">
               <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.6" />
               <path d="M10 6v4l2.8 1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            จ.–ศ. 08:30–17:30 น.
+            Mon–Fri 08:30–17:30
           </span>
           <a
             href="mailto:it-support@techdesk.co.th"
@@ -214,7 +214,7 @@ const LayoutComponent = ({ children }) => {
 
               <li>
                 <Link to="/news" className={navItemClass}>
-                  <span>ข่าวสาร IT</span>
+                  <span>IT News</span>
                   {underlineBar(false)}
                 </Link>
               </li>
@@ -238,7 +238,7 @@ const LayoutComponent = ({ children }) => {
                   </li>
                   <li>
                     <Link to="/admin/ebooks" className={navItemClass}>
-                      <span>จัดการ E-book</span>
+                      <span>Manage E-books</span>
                       {underlineBar(false)}
                     </Link>
                   </li>
@@ -251,6 +251,15 @@ const LayoutComponent = ({ children }) => {
                   {underlineBar(false)}
                 </Link>
               </li>
+
+              {isLoggedIn && (
+                <li>
+                  <Link to="/staff" className={navItemClass}>
+                    <span>IT Staff</span>
+                    {underlineBar(false)}
+                  </Link>
+                </li>
+              )}
             </ul>
           </nav>
 
@@ -281,7 +290,7 @@ const LayoutComponent = ({ children }) => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[14px] text-white transition-colors hover:bg-white/15 md:hidden"
             >
@@ -309,11 +318,11 @@ const LayoutComponent = ({ children }) => {
         {/* Mobile Drawer (Turbo white sheet style) */}
         {mobileMenuOpen && (
           <nav
-            aria-label="เมนูมือถือ"
+            aria-label="Mobile navigation"
             className="border-b border-[#fee5ee] bg-white px-4 py-4 shadow-[0_22px_48px_-16px_rgba(250,71,134,0.25)] md:hidden"
           >
             <div className="mb-3 flex items-center justify-between border-b border-[#fee5ee] pb-3 text-xs font-medium text-[#4d6d98]">
-              <span>ผู้ใช้ปัจจุบัน</span>
+              <span>Current User</span>
               <span className="font-semibold text-[#0d3973]">Hi, {username}</span>
             </div>
 
@@ -334,7 +343,7 @@ const LayoutComponent = ({ children }) => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
                 >
-                  ข่าวสาร IT
+                  IT News
                 </Link>
               </li>
 
@@ -346,6 +355,18 @@ const LayoutComponent = ({ children }) => {
                     className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
                   >
                     Tickets
+                  </Link>
+                </li>
+              )}
+
+              {isLoggedIn && (
+                <li>
+                  <Link
+                    to="/staff"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
+                  >
+                    IT Staff
                   </Link>
                 </li>
               )}
@@ -367,7 +388,7 @@ const LayoutComponent = ({ children }) => {
                       onClick={() => setMobileMenuOpen(false)}
                       className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
                     >
-                      จัดการ E-book
+                      Manage E-books
                     </Link>
                   </li>
                 </>
@@ -453,7 +474,7 @@ const LayoutComponent = ({ children }) => {
         <button
           type="button"
           onClick={() => setTickerPaused((prev) => !prev)}
-          aria-label={tickerPaused ? 'เล่นแถบข้อความ' : 'หยุดแถบข้อความ'}
+          aria-label={tickerPaused ? 'Play ticker' : 'Pause ticker'}
           className="absolute inset-y-0 right-0 z-10 flex cursor-pointer items-center bg-[linear-gradient(to_right,rgba(255,255,255,0),#ffffff_35%)] pl-6 pr-3 text-[#fa4786] transition-opacity hover:opacity-75"
         >
           {tickerPaused ? (

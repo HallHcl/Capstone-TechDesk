@@ -1,6 +1,55 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+const NAV_GROUPS = [
+  {
+    groupLabel: 'IT Services',
+    items: [
+      {
+        to: '/admin-dashboard',
+        label: 'Dashboard',
+        matchPrefix: ['/admin-dashboard', '/admin/tickets'],
+        icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3m-6 0a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1m-6 0h6',
+      },
+      {
+        to: '/admin/reports',
+        label: 'Reports',
+        matchPrefix: ['/admin/reports'],
+        icon: 'M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2Zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z',
+      },
+    ],
+  },
+  {
+    groupLabel: 'System Management',
+    items: [
+      {
+        to: '/admin/ebooks',
+        label: 'Manage E-books',
+        matchPrefix: ['/admin/ebooks'],
+        icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+      },
+      {
+        to: '/admin/staff',
+        label: 'Manage Staff',
+        matchPrefix: ['/admin/staff'],
+        icon: 'M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+      },
+      {
+        to: '/admin/users',
+        label: 'Manage Users',
+        matchPrefix: ['/admin/users'],
+        icon: 'M12 4.354a4 4 0 1 1 0 5.292M15 21H3v-1a6 6 0 0 1 12 0v1Zm0 0h6v-1a6 6 0 0 0-9-5.197',
+      },
+      {
+        to: '/admin/announcements',
+        label: 'Announcements',
+        matchPrefix: ['/admin/announcements'],
+        icon: 'M11 5.882V19.24a1.76 1.76 0 0 1-3.417.592l-2.147-6.15M18 13a3 3 0 1 0 0-6M5.436 13.683A4.001 4.001 0 0 1 7 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 0 1-1.564-.317Z',
+      },
+    ],
+  },
+];
+
 const NavbarAdmin = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [username, setUsername] = useState('Guest');
@@ -18,8 +67,7 @@ const NavbarAdmin = ({ children }) => {
           .join('')
       );
       return JSON.parse(jsonPayload);
-    } catch (error) {
-      console.error('Error decoding JWT token:', error);
+    } catch {
       return null;
     }
   };
@@ -46,8 +94,7 @@ const NavbarAdmin = ({ children }) => {
             setUsername(
               parsedUserData.username || parsedUserData.name || parsedUserData.email || 'User'
             );
-          } catch (error) {
-            console.error('Failed to parse stored user data', error);
+          } catch {
             setUsername('User');
           }
         }
@@ -64,228 +111,186 @@ const NavbarAdmin = ({ children }) => {
     navigate('/login');
   };
 
-  const navItemClass =
-    'group relative flex h-[60px] items-center gap-1 whitespace-nowrap px-3 text-[15.5px] font-semibold tracking-[0.005em] text-white transition-colors md:h-[66px]';
+  const isItemActive = (item) =>
+    item.matchPrefix.some((prefix) => window.location.pathname.startsWith(prefix));
 
-  return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      {/* Top White Utility Bar */}
-      <div className="hidden border-b border-[#fee5ee] bg-white lg:block">
-        <div className="mx-auto flex h-[38px] max-w-[1240px] items-center justify-end gap-6 px-4 text-[13.5px] font-medium text-[#fa4786] md:px-8 xl:px-10">
-          <span className="mr-auto inline-flex items-center gap-1.5 font-semibold text-[#fa4786]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[9999px] bg-[#fa4786]" />
-            TechDesk Admin Console
-          </span>
-          <Link to="/" className="transition-opacity hover:opacity-80">
-            กลับหน้าหลัก
-          </Link>
-          <a
-            href="tel:028578888"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#fa4786] transition-opacity hover:opacity-80"
+  const renderSidebarContent = (onNavigate) => (
+    <div className="flex h-full flex-col justify-between bg-[#211c52] text-white">
+      <div>
+        {/* Brand */}
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+          <Link
+            to="/admin-dashboard"
+            onClick={onNavigate}
+            className="flex items-center gap-2.5 no-underline"
           >
-            <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
-              <path
-                d="M6.3 3.6 8 7.1 6.4 8.7a10 10 0 0 0 4.9 4.9l1.6-1.6 3.5 1.7v3a1.3 1.3 0 0 1-1.4 1.3A13.6 13.6 0 0 1 2.6 4.9 1.3 1.3 0 0 1 3.9 3.5h2.4Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            </svg>
-            02-857-8888
-          </a>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fa4786] text-xs font-extrabold text-white">
+              TD
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="text-[17px] font-extrabold tracking-tight text-white">
+                Tech<span className="text-[#ff85b3]">Desk</span>
+              </span>
+              <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/60">
+                Admin Console
+              </span>
+            </span>
+          </Link>
         </div>
+
+        {/* Navigation Groups */}
+        <nav aria-label="Admin navigation" className="space-y-6 px-3 py-5">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.groupLabel}>
+              <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">
+                {group.groupLabel}
+              </p>
+              <ul className="space-y-1">
+                {group.items.map((item) => {
+                  const active = isItemActive(item);
+                  return (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onClick={onNavigate}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                          active
+                            ? 'bg-[#d8006c] text-white shadow-sm'
+                            : 'text-white/80 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-4 w-4 shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          aria-hidden="true"
+                        >
+                          <path d={item.icon} strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+
+          <div className="border-t border-white/10 pt-4">
+            <Link
+              to="/"
+              onClick={onNavigate}
+              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Back to Main Site</span>
+            </Link>
+          </div>
+        </nav>
       </div>
 
-      {/* Main Pink Fascia Header */}
-      <header className="sticky top-0 z-50 w-full bg-[#fa4786] shadow-[0_1px_0_rgba(13,57,115,0.10),0_8px_28px_-20px_rgba(13,57,115,0.28)]">
-        {/* Flush-left Angled White + Navy Stripe Logo Wedge */}
-        <Link
-          to="/admin-dashboard"
-          aria-label="TechDesk Admin"
-          className="absolute inset-y-0 left-0 z-10 flex items-center no-underline"
-        >
-          <span
-            className="relative flex h-full items-center bg-[#002f6c] pl-4 pr-8 md:pl-8 md:pr-11"
-            style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%)' }}
-          >
-            <span
-              className="absolute inset-y-0 left-0 right-[6px] bg-white"
-              style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%)' }}
-            />
-            <span className="relative z-10 flex flex-col leading-none">
-              <span className="text-[11px] font-extrabold tracking-wide text-[#002f6c] uppercase">
-                Admin Panel
-              </span>
-              <span className="text-[19px] font-extrabold tracking-[-0.02em] md:text-[21px]">
-                <span className="text-[#002f6c]">Tech</span>
-                <span className="text-[#fa4786]">Desk</span>
-              </span>
-            </span>
+      {/* User & Logout Footer */}
+      <div className="border-t border-white/10 p-4">
+        <div className="mb-3 flex items-center gap-2.5 rounded-lg bg-white/5 px-3 py-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9999px] bg-[#fa4786]/25 text-xs font-bold text-[#ff85b3]">
+            {username.slice(0, 2).toUpperCase()}
           </span>
-        </Link>
-
-        <div className="mx-auto flex h-[60px] max-w-[1240px] items-center gap-3 pl-[156px] pr-4 md:h-[66px] md:pl-[196px] md:pr-8 xl:pl-[210px] xl:pr-10">
-          <nav className="ml-2 hidden items-center md:flex" aria-label="Admin navigation">
-            <ul className="flex items-center gap-1">
-              <li>
-                <Link to="/" className={navItemClass}>
-                  <span>Home</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin-dashboard" className={navItemClass}>
-                  <span>Dashboard</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/reports" className={navItemClass}>
-                  <span>รายงานสถิติ</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/ebooks" className={navItemClass}>
-                  <span>จัดการ E-book</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/users" className={navItemClass}>
-                  <span>จัดการผู้ใช้</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/announcements" className={navItemClass}>
-                  <span>ประกาศระบบ</span>
-                  <span className="absolute inset-x-3 bottom-0 h-[2.5px] scale-x-0 rounded-[9999px] bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2">
-            <span className="hidden h-10 items-center rounded-[18px] bg-white/15 px-3.5 text-[13.5px] font-medium text-white sm:inline-flex">
-              Hi, {username}
-            </span>
-
-            {!isLoggedIn ? (
-              <Link
-                to="/login"
-                className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-[18px] bg-white px-4 text-[14px] font-semibold text-[#fa4786] shadow-[0_1px_2px_rgba(125,25,60,0.05),0_10px_26px_-12px_rgba(250,71,134,0.22)] transition-colors hover:bg-[#fff4f8] md:h-11 md:px-5 md:text-[15px]"
-              >
-                Login
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[18px] bg-white px-4 text-[14px] font-semibold text-[#fa4786] shadow-[0_1px_2px_rgba(125,25,60,0.05),0_10px_26px_-12px_rgba(250,71,134,0.22)] transition-colors hover:bg-[#fff4f8] md:h-11 md:px-5 md:text-[15px]"
-              >
-                Logout
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
-              aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[14px] text-white transition-colors hover:bg-white/15 md:hidden"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-                {mobileMenuOpen ? (
-                  <path
-                    d="M6 6l12 12M18 6L6 18"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                ) : (
-                  <path
-                    d="M4 7h16M4 12h16M4 17h16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                )}
-              </svg>
-            </button>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-bold text-white">{username}</p>
+            <p className="text-[11px] text-white/60">Administrator</p>
           </div>
         </div>
 
-        {mobileMenuOpen && (
-          <nav
-            aria-label="เมนูผู้ดูแลมือถือ"
-            className="border-b border-[#fee5ee] bg-white px-4 py-4 shadow-[0_22px_48px_-16px_rgba(250,71,134,0.25)] md:hidden"
+        {!isLoggedIn ? (
+          <Link
+            to="/login"
+            onClick={onNavigate}
+            className="flex w-full items-center justify-center rounded-lg bg-white px-3 py-2 text-xs font-bold text-[#211c52] transition-colors hover:bg-white/90"
           >
-            <div className="mb-3 flex items-center justify-between border-b border-[#fee5ee] pb-3 text-xs font-medium text-[#4d6d98]">
-              <span>ผู้ดูแลระบบ</span>
-              <span className="font-semibold text-[#0d3973]">Hi, {username}</span>
-            </div>
-            <ul className="divide-y divide-[#fee5ee]">
-              <li>
-                <Link
-                  to="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin-dashboard"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin/reports"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  รายงานสถิติ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin/ebooks"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  จัดการ E-book
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin/users"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  จัดการผู้ใช้
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin/announcements"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-[15.5px] font-semibold text-[#fa4786]"
-                >
-                  ประกาศระบบ
-                </Link>
-              </li>
-            </ul>
-          </nav>
+            Login
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#d8006c] hover:border-[#d8006c]"
+          >
+            Logout
+          </button>
         )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen flex-col bg-canvas text-ink lg:flex-row">
+      {/* Desktop Sticky Sidebar */}
+      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0">
+        {renderSidebarContent(() => {})}
+      </aside>
+
+      {/* Mobile Top Header */}
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between bg-[#211c52] px-4 text-white shadow-sm lg:hidden">
+        <Link to="/admin-dashboard" className="flex items-center gap-2 no-underline">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#fa4786] text-[11px] font-extrabold text-white">
+            TD
+          </span>
+          <span className="text-base font-extrabold tracking-tight text-white">
+            Tech<span className="text-[#ff85b3]">Desk</span>{' '}
+            <span className="text-xs font-semibold text-white/70">Admin</span>
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-label="Toggle admin menu"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white"
+        >
+          {mobileMenuOpen ? (
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </button>
       </header>
 
-      <div className="flex-1">{children}</div>
+      {/* Mobile Slide-Over Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-ink/50 backdrop-blur-[1px]"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 h-full w-64 max-w-[80vw] shadow-xl">
+            {renderSidebarContent(() => setMobileMenuOpen(false))}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );
 };
