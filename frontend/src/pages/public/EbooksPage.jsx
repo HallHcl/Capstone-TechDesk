@@ -59,62 +59,93 @@ const EbooksPage = () => {
 
   return (
     <Layout>
-      <main className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              คลังคู่มือ E-book
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              เลือกหมวดหมู่หรือค้นหาคู่มือการใช้งานที่ต้องการเปิดอ่าน
-            </p>
-          </div>
+      <main className="pb-12">
+        {/* Command Banner */}
+        <section className="bg-[linear-gradient(120deg,#211c52_0%,#2d266b_65%,#d8006c_145%)] text-white">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-9 sm:px-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-[9999px] border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white/95">
+                <span className="h-2 w-2 rounded-[9999px] bg-[#34d399]" aria-hidden="true" />
+                <span>IT Knowledge &amp; E-book Library</span>
+              </div>
+              <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                คลังคู่มือ E-book
+              </h1>
+              <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-white/85">
+                เลือกหมวดหมู่หรือค้นหาคู่มือการใช้งานที่ต้องการเปิดอ่าน
+              </p>
+            </div>
 
-          <div className="w-full sm:w-72">
-            <label htmlFor="ebooks-search" className="mb-1 block text-xs font-medium text-ink-muted">
-              ค้นหาคู่มือ
-            </label>
-            <input
-              id="ebooks-search"
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="พิมพ์ชื่อคู่มือหรือหมวดหมู่..."
-              className="w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20"
-            />
+            <div className="grid grid-cols-3 gap-3 lg:col-span-5">
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold tabular-nums">
+                  {loading ? '-' : ebooks.length}
+                </div>
+                <div className="mt-1 text-xs text-white/80">คู่มือทั้งหมด</div>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold tabular-nums">
+                  {loading ? '-' : categories.length}
+                </div>
+                <div className="mt-1 text-xs text-white/80">หมวดหมู่</div>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold text-[#ff85b3] tabular-nums">
+                  {loading ? '-' : filteredEbooks.length}
+                </div>
+                <div className="mt-1 text-xs text-white/80">ผลลัพธ์ที่แสดง</div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Category Filters */}
-        {categories.length > 0 && (
-          <div className="mb-6 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCategory('')}
-              className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                selectedCategory === ''
-                  ? 'bg-navy text-white'
-                  : 'border border-line bg-surface text-ink hover:border-navy hover:text-navy'
-              }`}
-            >
-              ทั้งหมด ({ebooks.length})
-            </button>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  selectedCategory === cat
-                    ? 'bg-brand text-white'
-                    : 'border border-line bg-surface text-ink hover:border-brand hover:text-brand'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          {/* Unified Filter Bar */}
+          <section className="-mt-5 mb-8 rounded-xl border border-line bg-surface p-4 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] sm:p-5">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCategory('')}
+                  className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    selectedCategory === ''
+                      ? 'bg-navy text-white'
+                      : 'border border-line bg-surface text-ink hover:border-navy hover:text-navy'
+                  }`}
+                >
+                  ทั้งหมด ({ebooks.length})
+                </button>
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      selectedCategory === cat
+                        ? 'bg-brand text-white'
+                        : 'border border-line bg-surface text-ink hover:border-brand hover:text-brand'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="w-full lg:w-72">
+                <label htmlFor="ebooks-search" className="sr-only">
+                  ค้นหาคู่มือ
+                </label>
+                <input
+                  id="ebooks-search"
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="พิมพ์ชื่อคู่มือหรือหมวดหมู่..."
+                  className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2 text-sm text-ink outline-none transition-colors focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/20"
+                />
+              </div>
+            </div>
+          </section>
 
         {loading ? (
           <div className="rounded-xl border border-line bg-surface px-6 py-12 text-center text-sm text-ink-muted">
@@ -235,6 +266,7 @@ const EbooksPage = () => {
             label="เปลี่ยนหน้าคลัง E-book"
           />
         )}
+        </div>
       </main>
     </Layout>
   );
