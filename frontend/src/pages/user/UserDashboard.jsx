@@ -283,48 +283,81 @@ const UserDashboard = () => {
 
   return (
     <Layout>
-      <main className="mx-auto max-w-[1200px] space-y-6 px-4 py-8 sm:px-6">
-        {/* Page Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              ระบบแจ้งปัญหา IT (Ticket)
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              ส่งเรื่องแจ้งปัญหาการใช้งานหรือเบิกอุปกรณ์ พร้อมติดตามสถานะการแก้ไขจากทีม IT Support
-            </p>
-          </div>
-          <Link
-            to="/ebooks"
-            className="inline-flex items-center self-start rounded-lg border border-navy bg-surface px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-navy hover:text-white sm:self-auto"
-          >
-            ตรวจสอบคู่มือ E-book ก่อนแจ้งซ่อม
-          </Link>
-        </div>
+      <main className="pb-12">
+        {/* Command Banner */}
+        <section className="bg-[linear-gradient(120deg,#211c52_0%,#2d266b_65%,#d8006c_145%)] text-white">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-6 px-4 py-9 sm:px-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-[9999px] border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white/95">
+                <span className="h-2 w-2 rounded-[9999px] bg-[#34d399]" aria-hidden="true" />
+                <span>IT Helpdesk &amp; Ticket Portal</span>
+              </div>
+              <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                ระบบแจ้งปัญหา IT (Ticket)
+              </h1>
+              <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-white/85">
+                ส่งเรื่องแจ้งปัญหาการใช้งานหรือเบิกอุปกรณ์ พร้อมติดตามสถานะการแก้ไขจากทีม IT Support
+              </p>
+            </div>
 
-        {/* Summary KPI Cards */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {stats.map((stat) => {
-            const active = statusFilter === stat.key;
-            return (
-              <button
-                key={stat.key}
-                type="button"
-                onClick={() => setStatusFilter(stat.key)}
-                className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${
-                  active
-                    ? 'border-brand bg-brand-soft/60 ring-1 ring-brand'
-                    : 'border-line bg-surface hover:border-navy/40'
-                }`}
-              >
-                <div className="text-xs font-semibold text-ink-muted">{stat.label}</div>
-                <div className={`mt-1 text-2xl font-bold tabular-nums ${stat.accent}`}>
-                  {stat.count}
+            <div className="grid grid-cols-3 gap-3 lg:col-span-5">
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold tabular-nums">
+                  {loadingTickets ? '-' : userTickets.length}
                 </div>
-              </button>
-            );
-          })}
-        </div>
+                <div className="mt-1 text-xs text-white/80">ทั้งหมด</div>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold tabular-nums">
+                  {loadingTickets
+                    ? '-'
+                    : (stats.find((s) => s.key === 'waiting')?.count || 0) +
+                      (stats.find((s) => s.key === 'active')?.count || 0)}
+                </div>
+                <div className="mt-1 text-xs text-white/80">กำลังดำเนินการ</div>
+              </div>
+              <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                <div className="text-2xl font-bold text-[#ff85b3] tabular-nums">
+                  {loadingTickets ? '-' : stats.find((s) => s.key === 'done')?.count || 0}
+                </div>
+                <div className="mt-1 text-xs text-white/80">เสร็จสิ้น</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6">
+          {/* Unified Filter Bar */}
+          <section className="-mt-5 rounded-xl border border-line bg-surface p-4 shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] sm:p-5">
+            <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+              <div className="flex flex-wrap items-center gap-2">
+                {stats.map((stat) => {
+                  const active = statusFilter === stat.key;
+                  return (
+                    <button
+                      key={stat.key}
+                      type="button"
+                      onClick={() => setStatusFilter(stat.key)}
+                      className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-navy text-white'
+                          : 'border border-line bg-surface text-ink hover:border-navy hover:text-navy'
+                      }`}
+                    >
+                      {stat.label} ({stat.count})
+                    </button>
+                  );
+                })}
+              </div>
+
+              <Link
+                to="/ebooks"
+                className="inline-flex items-center self-start rounded-lg border border-navy bg-surface px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-navy hover:text-white lg:self-auto"
+              >
+                ตรวจสอบคู่มือ E-book ก่อนแจ้งซ่อม
+              </Link>
+            </div>
+          </section>
 
         {/* Main Stacked Full-Width Workspace */}
         <div className="space-y-6">
@@ -731,6 +764,7 @@ const UserDashboard = () => {
             </div>
           </div>
         )}
+        </div>
       </main>
     </Layout>
   );
