@@ -673,14 +673,14 @@ const AdminDashboard = () => {
           ) : (
             <>
               <div className="overflow-x-auto">
-              <table className="w-full min-w-[740px] border-collapse text-left text-xs">
+              <table className="w-full min-w-[820px] table-fixed border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-line bg-canvas font-semibold text-ink-muted">
-                    <th className="w-32 px-5 py-3">Branch</th>
-                    <th className="px-4 py-3">Topic</th>
-                    <th className="w-44 px-4 py-3">Assignee</th>
-                    <th className="w-44 px-4 py-3">Status</th>
-                    <th className="w-36 px-5 py-3 text-right">Created</th>
+                    <th className="w-[12%] px-5 py-3">Branch</th>
+                    <th className="w-[35%] px-4 py-3">Topic</th>
+                    <th className="w-[18%] px-4 py-3">Assignee</th>
+                    <th className="w-[20%] px-4 py-3">Status</th>
+                    <th className="w-[15%] px-5 py-3 text-right">Created</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
