@@ -24,7 +24,7 @@
     "web-vitals": "^4.2.4"
   },
   "scripts": {
-    "tailwind:build": "postcss src/styles/tailwind.input.css -o src/styles/tailwind.generated.css",
+    "tailwind:build": "postcss src/styles/tailwind.input.css -o src/styles/tailwind.generated.css && node -e \"const fs=require('fs'),f='src/styles/tailwind.generated.css';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/@media\\s*\\(width\\s*>=\\s*([^)]+)\\)/g,(_,v)=>'@media (min-width: '+v+')'))\"",
     "prestart": "npm run tailwind:build",
     "start": "react-scripts start",
     "prebuild": "npm run tailwind:build",
