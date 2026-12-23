@@ -1,0 +1,7 @@
+node_modules
+build
+src/styles/tailwind.generated.css
+src/tailwind.generated.css
+.env
+.env.*
+npm-debug.log*
